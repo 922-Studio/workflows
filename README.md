@@ -73,6 +73,13 @@ uses a GitHub-hosted runner label, then runs yamllint (`.yamllint`), actionlint 
 self-hosted labels `ci-light`, `ci-full`, `deploy`), ruff and pytest on `.github/scripts` and `.github/tests`.
 Tools are pinned and installed into a throwaway venv. A green run of this check is the merge gate.
 
+## Security: public repo and self-hosted runners
+
+- This repo and other public 922-Studio repos (Portfolio, Studio, sweatvalley_bingo) run on self-hosted runners (polaris, upsilon) in the `Default` runner group.
+- Fork pull requests from every external contributor need manual approval before any workflow runs (org + repo setting `all_external_contributors`, set 2026-12-01, OPS-298). Do not relax it.
+- Never add `pull_request_target` or `workflow_run` triggers that check out or execute PR head code. Reusable workflows here must not assume a trusted caller ref.
+- Keep `runs-on` to self-hosted labels only (enforced by the PR CI guard).
+
 ## Usage
 
 To use this workflow in your own repository, create a new workflow file (e.g., `.github/workflows/release.yml`) with the following content:
