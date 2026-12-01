@@ -26,6 +26,7 @@
 
 ## Best Practices
 - All workflows use `on: workflow_call` with explicit `inputs`, `secrets`, `outputs`.
+- Public repo on self-hosted runners: follow README.md § "Security: public repo and self-hosted runners".
 - Consumers call via `uses: 922-Studio/workflows/.github/workflows/{name}.yml@main` + `secrets: inherit`.
 - Python scripts: stdlib only (exception: `google-generativeai`). HTTP=`urllib`, email=`smtplib`, XML=`xml.etree`.
 - Type hints throughout Python code.
