@@ -2,6 +2,24 @@
 
 This repository contains reusable GitHub Actions workflows for automating common development and deployment tasks.
 
+```mermaid
+flowchart LR
+    A["Service repo: push / pull request"] -->|"uses: reusable workflows"| B["workflows repo"]
+    B --> C["Semantic Versioning"]
+    B --> D["Python / Frontend Tests, Lint, E2E"]
+    B --> E["Docker Build"]
+    B --> F["Deploy Docker Service"]
+    B --> G["Smoke Test"]
+    B --> H["Generate MCP Server"]
+    B --> I["PR Preview Environment"]
+    B --> J["Send Notification / Create Issue"]
+    D --> R["Self-hosted runners"]
+    E --> R
+    F --> R
+    R --> S["Docker services behind Traefik"]
+    G -->|"verifies"| S
+```
+
 ## Available Workflows
 
 ### 1. AI-Powered Versioning
@@ -122,3 +140,7 @@ When triggered, the workflow will:
 7.  Create and push a new version tag.
 
 For more detailed information, please see the [documentation](docs/versioning.md).
+
+## License
+
+License: MIT
